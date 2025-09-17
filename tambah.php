@@ -1,11 +1,10 @@
 <?php
 include 'koneksi.php';
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $id_produk = $_POST['id_produk'];
     $nama_produk = $_POST['nama_produk'];
     $harga = $_POST['harga'];
     $stok = $_POST['stok'];
-    $sql = "INSERT INTO produk (nama_produk, harga, stok) VALUES ('$id_produk', '$nama_produk', '$harga', '$stok')";
+    $sql = "INSERT INTO produk (nama_produk, harga, stok) VALUES ('$nama_produk', '$harga', '$stok')";
     if (mysqli_query($koneksi, $sql)) {
         header("Location: index.php");
         exit();
