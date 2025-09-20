@@ -1,19 +1,33 @@
 <?php
-
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
-
 include 'koneksi.php';
-$id_produk = $_GET['id'];
+
+// Pastikan ada parameter id
+if (!isset($_GET['id'])) {
+    die("ID Produk tidak ditemukan.");
+}
+
+$id_produk = intval($_GET['id']); // amankan biar angka
+
+// Ambil data produk berdasarkan id
 $sql = "SELECT * FROM produk WHERE id_produk = $id_produk";
 $result = mysqli_query($koneksi, $sql);
+
+if (!$result || mysqli_num_rows($result) == 0) {
+    die("Produk tidak ditemukan.");
+}
+
 $produk = mysqli_fetch_assoc($result);
+
+// Jika form disubmit
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $id_produk = $_POST['id_produk'];
-    $nama_produk = $_POST['nama_produk'];
-    $harga = $_POST['harga'];
-    $stok = $_POST['stok'];
-    $sql_update = "UPDATE produk SET nama_produk='$nama_produk', harga='$harga', stok='$stok' WHERE id_produk=$id_produk";
+    $nama_produk = mysqli_real_escape_string($koneksi, $_POST['nama_produk']);
+    $harga = intval($_POST['harga']);
+    $stok = intval($_POST['stok']);
+
+    $sql_update = "UPDATE produk 
+                   SET nama_produk='$nama_produk', harga=$harga, stok=$stok 
+                   WHERE id_produk=$id_produk";
+
     if (mysqli_query($koneksi, $sql_update)) {
         header("Location: index.php");
         exit();
@@ -40,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <div class="container">
         <h2>✏ Ubah Produk</h2>
         <form method="post">
-            <input type="text" name="nama_produk" value="<?php echo $produk['nama_produk']; ?>" required>
+            <input type="text" name="nama_produk" value="<?php echo htmlspecialchars($produk['nama_produk']); ?>" required>
             <input type="number" name="harga" value="<?php echo $produk['harga']; ?>" required>
             <input type="number" name="stok" value="<?php echo $produk['stok']; ?>" required>
             <button type="submit">Update</button>
