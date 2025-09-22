@@ -1,7 +1,7 @@
 <?php
 
 error_reporting(E_ALL);
-ini_set('display_errors', 1);
+ini_set('display_errors', 1);0
 
 include 'koneksi.php';
 
@@ -9,7 +9,7 @@ include 'koneksi.php';
 $key = "id_produk"; 
 
 if (!isset($_GET[$key])) {
-    die("ID Produk tidak ditemukan.");
+    die("");
 }
 
 $id = intval($_GET[$key]);

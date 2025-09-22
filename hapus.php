@@ -8,7 +8,7 @@ include 'koneksi.php';
 $key = "id_produk"; // ganti "id" kalau tabel Anda pakainya id
 
 if (!isset($_GET[$key])) {
-    die("ID Produk tidak ditemukan.");
+    die("");
 }
 
 $id = intval($_GET[$key]);
