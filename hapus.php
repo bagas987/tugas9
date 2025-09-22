@@ -1,20 +1,20 @@
 <?php
 include 'koneksi.php';
 
-// Pastikan ada parameter id
-if (!isset($_GET['id'])) {
+$key = "id_produk"; // ganti "id" kalau tabel Anda pakainya id
+
+if (!isset($_GET[$key])) {
     die("ID Produk tidak ditemukan.");
 }
 
-$id_produk = intval($_GET['id']); // amankan biar angka
-
-$sql = "DELETE FROM produk WHERE id_produk = $id_produk";
+$id = intval($_GET[$key]);
+$sql = "DELETE FROM produk WHERE $key=$id";
 
 if (mysqli_query($koneksi, $sql)) {
     header("Location: index.php");
     exit();
 } else {
-    echo "Error: " . $sql . "<br>" . mysqli_error($koneksi);
+    echo "Error: " . mysqli_error($koneksi);
 }
 
 mysqli_close($koneksi);
