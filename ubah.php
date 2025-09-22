@@ -3,8 +3,6 @@ include 'koneksi.php';
 
 // kalau kolom Anda id_produk
 $key = "id_produk"; 
-// kalau kolom Anda id, ganti jadi:
-# $key = "id";
 
 if (!isset($_GET[$key])) {
     die("ID Produk tidak ditemukan.");

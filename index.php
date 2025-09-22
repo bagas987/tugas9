@@ -89,8 +89,8 @@ include 'koneksi.php';
                         echo "<td>Rp " . number_format($row['harga'],0,',','.') . "</td>";
                         echo "<td>" . $row['stok'] . "</td>";
                         echo "<td>
-                                <a href='ubah.php?id=" . $row['id_produk'] . "' class='btn btn-edit'>✏ Ubah</a>
-                                <a href='hapus.php?id=" . $row['id_produk'] . "' class='btn btn-del' onclick=\"return confirm('Yakin hapus produk ini?')\">🗑 Hapus</a>
+                                <a href='ubah.php?id=" . $row['id_produk'] . "'> Ubah</a>
+                                <a href='hapus.php?id=" . $row['id_produk'] . "'>🗑 Hapus</a>
                               </td>";
                         echo "</tr>";
                     }
