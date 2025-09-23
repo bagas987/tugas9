@@ -1,4 +1,8 @@
 <?php
+
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
 $host = "localhost";
 $username = "xirpl2-7";
 $password = "0091464864";
