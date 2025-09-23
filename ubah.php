@@ -23,7 +23,7 @@ if (!$result || mysqli_num_rows($result) == 0) {
 $produk = mysqli_fetch_assoc($result);
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $nama = mysqli_real_escape_string($koneksi, $_POST['nama_produk']);
+    $nama = mysqli_real_escape_string($koneksi, $_POST['id_produk']);
     $harga = intval($_POST['harga']);
     $stok = intval($_POST['stok']);
 
